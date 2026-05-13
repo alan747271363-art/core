@@ -6,6 +6,10 @@
     }
     <div class="content">
         @if (clipboardItem) {
+            <div class="summary">
+                <div class="summary-label">Detected</div>
+                <div class="type-pill">{{ clipboardItem.type }}</div>
+            </div>
             @if (isWalletAddressClipboardItem(clipboardItem)) {
                 <div class="item">
                     <div class="title">Address:</div>
@@ -19,9 +23,9 @@
                                 <img [src]="'assets/wallet/icon/' + getIcon(clipboardItem.wallet).icon" height="20" />
                             </div>
                             <div class="name">{{ clipboardItem.wallet.name }}</div>
-                            <div class="pill found">FOUND</div>
+                            <div class="pill found">MATCHED</div>
                         } @else {
-                            <div class="pill not-found">NOT FOUND</div>
+                            <div class="pill not-found">NO MATCH</div>
                         }
                     </div>
                 </div>

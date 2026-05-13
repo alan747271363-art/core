@@ -37,6 +37,35 @@
 
             .details-container {
                 padding-bottom: 5px;
+                min-width: 0;
+
+                .meta-row {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-bottom: 8px;
+                    word-break: normal;
+
+                    .type-pill,
+                    .current-pill {
+                        border-radius: 999px;
+                        padding: 3px 8px;
+                        font-size: 11px;
+                        line-height: 15px;
+                    }
+
+                    .type-pill {
+                        border: 1px solid #555;
+                        color: $text-gray;
+                        text-transform: uppercase;
+                        letter-spacing: 0.04em;
+                    }
+
+                    .current-pill {
+                        background: #2b2b2b;
+                        color: $text-gray;
+                    }
+                }
 
                 .text {
                     padding-bottom: 10px;

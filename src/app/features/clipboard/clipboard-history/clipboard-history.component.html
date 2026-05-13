@@ -4,6 +4,12 @@
         @for (item of history; track item) {
             <div class="item">
                 <div class="details-container">
+                    <div class="meta-row">
+                        <div class="type-pill">{{ item.type }}</div>
+                        @if (item.value == clipboardContent) {
+                            <div class="current-pill">Current clipboard</div>
+                        }
+                    </div>
                     <div class="text">
                         <app-expandable-text [text]="item.value" [isAddress]="true" />
                     </div>
@@ -33,7 +39,12 @@
                             <app-date-ago [value]="item.date" />
                         </div>
                     }
-                    <button mat-icon-button (click)="onCopyClipboard(item.value)" [disabled]="item.value == clipboardContent">
+                    <button
+                        mat-icon-button
+                        (click)="onCopyClipboard(item.value)"
+                        [disabled]="item.value == clipboardContent"
+                        [matTooltip]="item.value == clipboardContent ? 'Already in clipboard' : 'Copy this value'"
+                        matTooltipPosition="left">
                         <mat-icon>content_copy</mat-icon>
                     </button>
                 </div>
